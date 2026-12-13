@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS | Cyber Dragon</title>
+    <link rel="stylesheet" href="dangki.css">
+    <script src="script.js"></script>
+</head>
+
+<body>
+
+    <div class="universe"></div>
+    <div class="grid"></div>
+
+    <!-- Hiệu ứng vòng tròn công nghệ -->
+    <div class="tech-ring ring-one"></div>
+    <div class="tech-ring ring-two"></div>
+    <div class="tech-ring ring-three"></div>
+
+    <!-- Rồng máy bay lượn -->
+    <div class="dragon dragon-one">🐉</div>
+    <div class="dragon dragon-two">🐲</div>
+    <div class="dragon dragon-three">🐉</div>
+    <div class="dragon dragon-four">🐲</div>
+
+    <!-- Các tia sáng -->
+    <div class="light light-one"></div>
+    <div class="light light-two"></div>
+    <div class="light light-three"></div>
+
+    <!-- Hạt sáng -->
+    <div class="particles"></div>
+
+    <main class="main">
+
+        <div class="register-card">
+
+            <div class="top-line"></div>
+
+            <div class="logo">
+                <div class="logo-symbol">龍</div>
+                <h1>NEXUS</h1>
+                <p>THE FUTURE IS NOW</p>
+            </div>
+
+            <div class="heading">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    SYSTEM ONLINE
+                </span>
+
+                <h2>Create Account</h2>
+                <p>Khởi tạo danh tính kỹ thuật số của bạn.</p>
+            </div>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <label>FULL NAME</label>
+                    <input type="text" id="name"
+                        placeholder="Nhập họ và tên" required>
+                </div>
+
+                <div class="input-group">
+                    <label>USERNAME</label>
+                    <input type="text" id="username"
+                        placeholder="Tên người dùng" required>
+                </div>
+
+                <div class="input-group">
+                    <label>EMAIL ADDRESS</label>
+                    <input type="email" id="email"
+                        placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>PASSWORD</label>
+
+                    <div class="password-box">
+                        <input type="password" id="password"
+                            placeholder="Tạo mật khẩu" minlength="8" required>
+
+                        <button type="button" class="show-password"
+                            onclick="togglePassword('password', this)">
+                            SHOW
+                        </button>
+                    </div>
+
+                    <div class="strength">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <p id="strengthText">PASSWORD SECURITY: UNKNOWN</p>
+                </div>
+
+                <div class="input-group">
+                    <label>CONFIRM PASSWORD</label>
+
+                    <div class="password-box">
+                        <input type="password" id="confirm"
+                            placeholder="Nhập lại mật khẩu" required>
+
+                        <button type="button" class="show-password"
+                            onclick="togglePassword('confirm', this)">
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <label class="terms">
+                    <input type="checkbox" required>
+                    <span>
+                        Tôi đồng ý với
+                        <a href="#">Điều khoản</a> và
+                        <a href="#">Chính sách bảo mật</a>.
+                    </span>
+                </label>
+
+                <button type="submit" class="register-btn">
+                    <span>CREATE ACCOUNT</span>
+                    <span class="arrow">➜</span>
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="bottom-text">
+                ALREADY HAVE AN ACCOUNT?
+                <a href="login.html">SIGN IN</a>
+            </div>
+
+            <div class="card-footer">
+                <span>NEXUS TECHNOLOGY</span>
+                <span>VERSION 3.0</span>
+            </div>
+
+        </div>
+
+    </main>
+
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <div class="system-info">
+        <span>● NEURAL NETWORK ACTIVE</span>
+        <span>DRAGON CORE: ONLINE</span>
+    </div>
+
+<script>
+
+const password = document.getElementById("password");
+const bars = document.querySelectorAll(".strength span");
+const strengthText = document.getElementById("strengthText");
+
+password.addEventListener("input", function() {
+
+    let score = 0;
+    const value = password.value;
+
+    if (value.length >= 8) score++;
+    if (/[A-Z]/.test(value)) score++;
+    if (/[0-9]/.test(value)) score++;
+    if (/[^A-Za-z0-9]/.test(value)) score++;
+
+    const colors = ["#ff4545", "#ffad33", "#00cfff", "#00ff9d"];
+
+    bars.forEach((bar, index) => {
+        bar.style.background = index < score
+            ? colors[score - 1]
+            : "#26334c";
+    });
+
+    const labels = [
+        "PASSWORD SECURITY: UNKNOWN",
+        "PASSWORD SECURITY: WEAK",
+        "PASSWORD SECURITY: MEDIUM",
+        "PASSWORD SECURITY: GOOD",
+        "PASSWORD SECURITY: EXCELLENT"
+    ];
+
+    strengthText.textContent = labels[score];
+
+});
+
+function togglePassword(id, button) {
+
+    const input = document.getElementById(id);
+
+    input.type = input.type === "password"
+        ? "text"
+        : "password";
+
+    button.textContent =
+        input.type === "password" ? "SHOW" : "HIDE";
+}
+
+document.getElementById("registerForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const message = document.getElementById("message");
+
+    if (password.value !==
+        document.getElementById("confirm").value) {
+
+        message.textContent = "⚠ PASSWORDS DO NOT MATCH";
+        message.style.color = "#ff5252";
+        return;
+    }
+
+    message.textContent = "✦ FORM VALIDATED SUCCESSFULLY";
+    message.style.color = "#00f5ff";
+
+    // TODO: Kết nối API đăng ký tài khoản tại đây.
+
+});
+
+</script>
+
+</body>
+</html>

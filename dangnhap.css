@@ -1,0 +1,475 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --gold: #f6d77a;
+    --gold-light: #fff2bd;
+    --gold-dark: #a66b24;
+    --red: #a51e24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    font-family: 'Inter', sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(ellipse at 50% 50%, #34200c 0%, transparent 55%),
+        radial-gradient(ellipse at 15% 20%, #671b15 0%, transparent 35%),
+        radial-gradient(ellipse at 85% 80%, #173c37 0%, transparent 35%),
+        #050706;
+}
+
+/* MYSTIC BACKGROUND */
+
+body::before {
+    content: "龍";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: serif;
+    font-size: min(75vw, 750px);
+    color: rgba(246, 215, 122, .035);
+    text-shadow: 0 0 100px rgba(246, 215, 122, .08);
+    pointer-events: none;
+    animation: dragonFloat 8s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle, rgba(255,255,255,.05) 1px, transparent 1.5px);
+    background-size: 35px 35px;
+    opacity: .3;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+@keyframes dragonFloat {
+    from {
+        transform: translate(-50%, -48%) scale(1);
+    }
+    to {
+        transform: translate(-50%, -52%) scale(1.08);
+    }
+}
+
+/* LOGIN CARD */
+
+form {
+    position: relative;
+    z-index: 2;
+    width: 420px;
+    padding: 48px 42px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: linear-gradient(
+        145deg,
+        rgba(43, 32, 15, .94),
+        rgba(8, 12, 10, .97)
+    );
+
+    border: 1px solid rgba(246, 215, 122, .55);
+    border-radius: 12px;
+
+    backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 0 0 5px rgba(246, 215, 122, .035),
+        0 0 45px rgba(218, 160, 55, .16),
+        0 30px 100px rgba(0, 0, 0, .8),
+        inset 0 0 35px rgba(246, 215, 122, .04);
+
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* GOLDEN BORDER */
+
+form::before {
+    content: "✦";
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    color: var(--gold);
+    font-size: 20px;
+    text-shadow: 0 0 15px var(--gold);
+}
+
+form::after {
+    content: "✦";
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+    color: var(--gold);
+    font-size: 20px;
+    text-shadow: 0 0 15px var(--gold);
+}
+
+/* TITLE */
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-align: center;
+    margin-bottom: 40px;
+
+    background: linear-gradient(
+        180deg,
+        #fff8d8,
+        #f4d17a,
+        #a96c20
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 0 15px rgba(246, 215, 122, .3));
+}
+
+h1::before {
+    content: "龍";
+    display: block;
+    font-size: 65px;
+    margin-bottom: 12px;
+    background: linear-gradient(180deg, #fff2bd, #d69b35);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: logoGlow 3s ease-in-out infinite alternate;
+}
+
+h1::after {
+    content: "THE GATE OF IMMORTALS";
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    letter-spacing: 5px;
+    margin-top: 15px;
+    color: #bba778;
+    -webkit-text-fill-color: #bba778;
+}
+
+@keyframes logoGlow {
+    to {
+        filter: drop-shadow(0 0 20px #e5a83d);
+        transform: scale(1.08);
+    }
+}
+
+/* LABEL */
+
+label {
+    display: block;
+    margin: 22px 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+}
+
+/* INPUT */
+
+input {
+    width: 100%;
+    height: 55px;
+    padding: 0 17px;
+
+    border: 1px solid rgba(246, 215, 122, .23);
+    border-radius: 7px;
+
+    background: rgba(0, 0, 0, .42);
+    color: white;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+
+    outline: none;
+    transition: .35s;
+}
+
+input::placeholder {
+    color: #82765d;
+}
+
+input:hover {
+    border-color: rgba(246, 215, 122, .6);
+}
+
+input:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 3px rgba(246, 215, 122, .08),
+        0 0 25px rgba(246, 215, 122, .13);
+
+    transform: translateY(-2px);
+}
+
+/* LOGIN BUTTON */
+
+button {
+    position: relative;
+    overflow: hidden;
+
+    height: 58px;
+    margin-top: 35px;
+
+    border: 1px solid #ffe6a0;
+    border-radius: 7px;
+
+    background: linear-gradient(
+        110deg,
+        #89551c,
+        #f2cc6c,
+        #a36a23
+    );
+
+    background-size: 200% 100%;
+
+    color: #201304;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: .4s;
+
+    box-shadow:
+        0 8px 25px rgba(218, 160, 55, .22),
+        inset 0 1px 0 rgba(255,255,255,.5);
+}
+
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.5),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    transition: .7s;
+}
+
+button:hover {
+    background-position: 100% 0;
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 35px rgba(246, 215, 122, .35),
+        0 0 25px rgba(246, 215, 122, .2);
+}
+
+button:hover::before {
+    left: 150%;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+/* SELECTION */
+
+::selection {
+    background: #a77b2f;
+    color: white;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    form {
+        width: calc(100% - 30px);
+        padding: 38px 25px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ===== RỒNG VÀ PHƯỢNG BAY QUANH MÀN HÌNH ===== */
+
+/* ===== LONG PHỤNG TRANH BÁ ===== */
+
+.mythology {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.dragon,
+.phoenix {
+    position: absolute;
+    width: 480px;
+    opacity: .85;
+    filter: drop-shadow(0 0 18px rgba(246,215,122,.7));
+}
+
+.dragon svg,
+.phoenix svg {
+    width: 100%;
+    overflow: visible;
+}
+
+/* RỒNG BAY */
+
+.dragon-one {
+    top: 5%;
+    left: -550px;
+    animation: dragonJourney 18s linear infinite;
+}
+
+.dragon-body {
+    stroke-dasharray: 1000;
+    animation: dragonGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes dragonJourney {
+    0% {
+        transform: translate(0, 0) rotate(5deg);
+    }
+    25% {
+        transform: translate(35vw, 100px) rotate(-8deg);
+    }
+    50% {
+        transform: translate(85vw, -20px) rotate(5deg);
+    }
+    75% {
+        transform: translate(120vw, 100px) rotate(-5deg);
+    }
+    100% {
+        transform: translate(160vw, -50px) rotate(5deg);
+    }
+}
+
+@keyframes dragonGlow {
+    from {
+        filter: brightness(.8);
+    }
+    to {
+        filter: brightness(1.6);
+    }
+}
+
+/* PHƯỢNG HOÀNG */
+
+.phoenix-one {
+    width: 400px;
+    right: -450px;
+    bottom: 5%;
+    filter: drop-shadow(0 0 22px rgba(255,100,20,.8));
+    animation: phoenixJourney 20s linear infinite;
+}
+
+@keyframes phoenixJourney {
+    0% {
+        transform: translateX(0) translateY(0) rotate(-10deg) scale(.8);
+    }
+    25% {
+        transform: translateX(-35vw) translateY(-100px) rotate(8deg) scale(1);
+    }
+    50% {
+        transform: translateX(-80vw) translateY(30px) rotate(-5deg) scale(1.1);
+    }
+    75% {
+        transform: translateX(-120vw) translateY(-80px) rotate(10deg);
+    }
+    100% {
+        transform: translateX(-160vw) translateY(0) rotate(-10deg) scale(.8);
+    }
+}
+
+/* GIỮ FORM NẰM TRÊN HOẠT ẢNH */
+
+form {
+    z-index: 5;
+}
+
+/* CHUYỂN ĐỘNG CÁC HẠT SÁNG */
+
+.mythology::before,
+.mythology::after {
+    content: "";
+    position: absolute;
+    inset: -100%;
+    background-image:
+        radial-gradient(circle, #ffe9a0 1px, transparent 2px),
+        radial-gradient(circle, #d69b35 2px, transparent 3px);
+    background-size: 130px 130px, 190px 190px;
+    animation: particles 35s linear infinite;
+    opacity: .3;
+}
+
+.mythology::after {
+    animation-duration: 50s;
+    animation-direction: reverse;
+    opacity: .2;
+}
+
+@keyframes particles {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(200px, 300px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mythology *,
+    .mythology::before,
+    .mythology::after {
+        animation: none !important;
+    }
+}

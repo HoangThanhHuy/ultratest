@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Long Phụng Tranh Bá | Login</title>
+
+    <link rel="stylesheet" href="dangnhap.css">
+</head>
+
+<body>
+
+    <!-- HIỆU ỨNG RỒNG VÀ PHƯỢNG -->
+    <div class="mythology">
+
+        <!-- RỒNG -->
+        <div class="dragon dragon-one">
+            <svg viewBox="0 0 500 250">
+                <path class="dragon-body"
+                    d="M30 150 C90 30 160 230 230 110 S370 30 430 120"
+                    fill="none"
+                    stroke="url(#goldDragon)"
+                    stroke-width="17"
+                    stroke-linecap="round"/>
+
+                <path d="M430 120 Q460 80 480 100 L465 130 Q490 145 465 160 L430 145 Z"
+                    fill="#e9b84e"/>
+
+                <path d="M440 110 L475 70 L465 115 M450 145 L490 180 L455 155"
+                    fill="none"
+                    stroke="#f6d77a"
+                    stroke-width="8"
+                    stroke-linecap="round"/>
+
+                <path d="M30 150 L10 100 L65 130 L75 180"
+                    fill="#bd862f"/>
+
+                <defs>
+                    <linearGradient id="goldDragon">
+                        <stop stop-color="#9d5b18"/>
+                        <stop offset=".5" stop-color="#fff0a5"/>
+                        <stop offset="1" stop-color="#c28a32"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- PHƯỢNG HOÀNG -->
+        <div class="phoenix phoenix-one">
+            <svg viewBox="0 0 500 300">
+
+                <path d="M250 150 C190 90 110 20 30 50 C100 100 140 160 210 170 C130 180 80 230 30 280 C140 260 210 220 250 180 Z"
+                    fill="url(#fire)"/>
+
+                <path d="M250 150 C310 90 390 20 470 50 C400 100 360 160 290 170 C370 180 420 230 470 280 C360 260 290 220 250 180 Z"
+                    fill="url(#fire)"/>
+
+                <path d="M230 160 Q250 90 270 160 L260 230 L240 230 Z"
+                    fill="#ffcf55"/>
+
+                <path d="M250 110 Q230 65 250 35 Q270 65 250 110"
+                    fill="#ff7b26"/>
+
+                <defs>
+                    <linearGradient id="fire" x1="0" y1="0" x2="1" y2="1">
+                        <stop stop-color="#fff0a0"/>
+                        <stop offset=".4" stop-color="#ed9c27"/>
+                        <stop offset="1" stop-color="#a51e24"/>
+                    </linearGradient>
+                </defs>
+
+            </svg>
+        </div>
+
+    </div>
+
+    <!-- FORM ĐĂNG NHẬP -->
+    <form action="/login" method="POST">
+
+        <h1>LOGIN</h1>
+
+        <label for="username">USERNAME</label>
+        <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">PASSWORD</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+        >
+
+        <button type="submit">
+            ENTER THE GATE
+        </button>
+
+        <p class="login-footer">
+            THE GATE OF IMMORTALS
+        </p>
+
+    </form>
+
+</body>
+</html>
